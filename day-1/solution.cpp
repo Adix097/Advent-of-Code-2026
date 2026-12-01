@@ -34,14 +34,14 @@ int main() {
         }
     );
 
-    // Part 1: Multiply the top three IDs
-    long long answer = 1;
-
+    long long top = 1, bottom = 1;
+    
     for (int i = 0; i < 3; i++) {
-        answer *= sortedFreq[i].first;
+        top *= sortedFreq[i].first; // Part 1: Multiply the top three IDs
+        bottom *= sortedFreq[sortedFreq.size() - i - 1].first; // Part 2: Multiply the bottom three IDs
     }
 
-    cout << answer << endl;
+    cout << "Top: " << top << endl << "Bottom: " << bottom << endl;
 
     return 0;
 }

@@ -1,3 +1,17 @@
+/*
+Sample input:
+10
+20
+20
+30
+30
+30
+40
+40
+40
+40
+*/
+
 #include <iostream>
 #include <vector>
 #include <unordered_map>

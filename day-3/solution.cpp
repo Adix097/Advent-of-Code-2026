@@ -1,3 +1,9 @@
+// Sample input:
+// #..#
+// ....
+// ....
+// #..#
+
 #include <iostream>
 #include <vector>
 #include <algorithm>

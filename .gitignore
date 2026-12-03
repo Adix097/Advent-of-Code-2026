@@ -69,3 +69,6 @@ Testing/
 
 # Advent of Code puzzle inputs
 input.txt
+
+# Repository build entry point
+!/Makefile

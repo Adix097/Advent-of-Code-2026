@@ -15,14 +15,14 @@ Each solution file starts with a sample input in a comment at the very top.
 
 ## Build and run
 
-For a C++ compiler such as g++:
+Run a day's solution from the repository root with `make day-n`, for example:
 
 ```sh
-cd day-n
-g++ -std=c++14 -Wall -Wextra -pedantic solution.cpp -o solution
-./solution
+make day-3
 ```
 
-The program reads `input.txt` from the current directory. Puzzle input files are
-ignored by Git; place your own input file in the corresponding day directory
-before running a solution.
+This compiles `day-n/solution.cpp`, runs it with `day-n` as the working
+directory, and removes the temporary executable afterward. Set `CXX` to use a
+different C++ compiler. Each program reads `input.txt` from its day directory.
+Puzzle input files are ignored by Git; place your own input file in the
+corresponding day directory before running a solution.

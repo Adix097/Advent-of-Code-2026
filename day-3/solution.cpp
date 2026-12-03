@@ -12,35 +12,7 @@ bool isTreeAt(const std::vector<std::vector<char>>& grid, int row, int col) {
     return unsignedRow < grid.size() && unsignedCol < grid[unsignedRow].size() && grid[unsignedRow][unsignedCol] == '#';
 }
 
-int countSquares(std::vector<std::vector<char>>& grid) {
-    int result = 0;
-    std::vector<std::pair<int, int>> trees;
-
-    for (long unsigned int i = 0; i < grid.size(); ++i) {
-        for (long unsigned int j = 0; j < grid[i].size(); ++j) {
-            if (grid[i][j] == '#') { // ITS A TREE
-                trees.push_back({i, j});
-            }
-        }
-    }
-
-    for (long unsigned int i = 0; i < trees.size(); ++i) {
-        for (long unsigned int j = i + 1; j < trees.size(); ++j) {
-            if (trees[i].first != trees[j].first) continue;
-            int d = trees[j].second - trees[i].second;
-
-            int bottomRow = trees[i].first + d;
-            if (isTreeAt(grid, bottomRow, trees[i].second) &&
-                isTreeAt(grid, bottomRow, trees[j].second)) {
-                result++;
-            }
-        }
-    }
-
-    return result;
-}
-
-int countSquaresRotated(const std::vector<std::vector<char>>& grid) {
+int countSquares(const std::vector<std::vector<char>>& grid, bool rotatedAllowed = true) {
     int result = 0;
     std::vector<std::pair<int, int>> trees;
 
@@ -54,6 +26,17 @@ int countSquaresRotated(const std::vector<std::vector<char>>& grid) {
 
     for (std::size_t i = 0; i < trees.size(); ++i) {
         for (std::size_t j = i + 1; j < trees.size(); ++j) {
+            if (!rotatedAllowed) {
+                if (trees[i].first != trees[j].first) continue;
+                int d = trees[j].second - trees[i].second;
+                int bottomRow = trees[i].first + d;
+
+                if (isTreeAt(grid, bottomRow, trees[i].second) &&
+                    isTreeAt(grid, bottomRow, trees[j].second)) {
+                    result++;
+                }
+                continue;
+            }
 
             int r1 = trees[i].first, c1 = trees[i].second;
             int r2 = trees[j].first, c2 = trees[j].second;
@@ -92,8 +75,8 @@ int main() {
 
     file.close();
 
-    int result1 = countSquares(grid);
-    int result2 = countSquaresRotated(grid);
+    int result1 = countSquares(grid, false);
+    int result2 = countSquares(grid);
     std::cout << "Number of squares (without rotation): " << result1 << std::endl;
     std::cout << "Number of squares (with rotation): " << result2 << std::endl;
     return 0;

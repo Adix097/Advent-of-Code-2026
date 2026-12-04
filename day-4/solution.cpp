@@ -43,13 +43,16 @@ int main() {
     }
 
     std::string barcode;
+    std::string combined;
     while (std::getline(file, barcode)) {
         total += min_instructions(barcode);
+        combined += barcode;
     }
 
     file.close();
 
     std::cout << "Total: " << total << std::endl;
+    std::cout << "Total (combined): " << min_instructions(combined) << std::endl;
 
     return 0;
 }

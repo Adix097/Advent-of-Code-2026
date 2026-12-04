@@ -6,7 +6,6 @@
 
 #include <iostream>
 #include <vector>
-#include <algorithm>
 #include <fstream>
 
 bool isTreeAt(const std::vector<std::vector<char>>& grid, int row, int col) {
